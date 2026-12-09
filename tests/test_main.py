@@ -52,6 +52,30 @@ def test_a_done_todo_is_drawn_differently() -> None:
     assert done != not_done
 
 
+def test_the_page_says_how_many_are_left() -> None:
+    left = sum(1 for _, done in main.STARTERS if not done)
+
+    page = client.get("/").text
+    assert f"{left} left" in page
+
+    client.post("/todos", data={"title": "Fix the bike"})
+
+    page = client.get("/").text
+    assert f"{left + 1} left" in page
+
+
+def test_nothing_left_when_every_todo_is_done() -> None:
+    for todo in main.todos[:-1]:
+        todo.done = True
+
+    assert "1 left" in client.get("/").text
+
+    for todo in main.todos:
+        todo.done = True
+
+    assert "Nothing left" in client.get("/").text
+
+
 def test_a_title_is_escaped() -> None:
     client.post("/todos", data={"title": "<b>bold</b>"})
 

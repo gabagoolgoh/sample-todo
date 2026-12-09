@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasks 002: Show how many are left</title>
+  <meta name="makase-status" content="Complete">
+  <meta name="makase-type" content="code">
+  <meta name="makase-id" content="002">
+  <link rel="stylesheet" href="../assets/spec.css">
+</head>
+<body>
+<main class="doc">
+
+  <h1>Tasks 002: Show how many are left</h1>
+
+  <dl class="meta">
+    <dt>Status</dt><dd><span class="badge complete">Complete</span></dd>
+    <dt>Spec</dt><dd><a href="spec.html">Show how many are left</a></dd>
+  </dl>
+
+<h2>What shipped</h2>
+<p>The page now shows how many to-dos are not done under the heading — "N left", "1 left" for one and "Nothing left" for none — counting the existing <code>done</code> flag so adding a to-do raises the number by one.</p>
+
+<table class="groups">
+  <tr><td>A</td><td>Show how many to-dos are left</td></tr>
+</table>
+
+<ol class="tasks">
+  <li data-group="A">☑ <strong>A1. <code>tests/test_main.py</code>: a test that the page shows the number of unfinished starter to-dos and that adding one raises it by one, and a test that with every to-do done the page says <q>Nothing left</q>.</strong><br>✓ `uv run pytest tests/test_main.py -q` first failed both new tests (<code>test_the_page_says_how_many_are_left</code>, <code>test_nothing_left_when_every_todo_is_done</code>), then passed all 9 tests once the count was rendered.</li>
+  <li data-group="A">☑ <strong>A2. <code>app/main.py</code>: in <code>render()</code>, count the to-dos whose <code>done</code> flag is not set and put the count under the heading as <q>N left</q>, <q>1 left</q> for one, and <q>Nothing left</q> for none.</strong><br>✓ `uv run pytest tests/test_main.py -q`: 9 passed. The count is computed in <code>render()</code> from the existing <code>done</code> flags and written under the heading as a paragraph.</li>
+</ol>
+
+</main>
+</body>
+</html>
