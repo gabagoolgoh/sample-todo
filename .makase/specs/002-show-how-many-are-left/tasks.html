@@ -24,8 +24,8 @@
 </table>
 
 <ol class="tasks">
-  <li data-group="A">☐ <strong>A1. <code>tests/test_main.py</code>: a test that the page shows the number of unfinished starter to-dos and that adding one raises it by one, and a test that with every to-do done the page says <q>Nothing left</q>.</strong></li>
-  <li data-group="A">☐ <strong>A2. <code>app/main.py</code>: in <code>render()</code>, count the to-dos whose <code>done</code> flag is not set and put the count under the heading as <q>N left</q>, <q>1 left</q> for one, and <q>Nothing left</q> for none.</strong></li>
+  <li data-group="A">☑ <strong>A1. <code>tests/test_main.py</code>: a test that the page shows the number of unfinished starter to-dos and that adding one raises it by one, and a test that with every to-do done the page says <q>Nothing left</q>.</strong><br>✓ `uv run pytest tests/test_main.py -q` first failed both new tests (<code>test_the_page_says_how_many_are_left</code>, <code>test_nothing_left_when_every_todo_is_done</code>), then passed all 9 tests once the count was rendered.</li>
+  <li data-group="A">☑ <strong>A2. <code>app/main.py</code>: in <code>render()</code>, count the to-dos whose <code>done</code> flag is not set and put the count under the heading as <q>N left</q>, <q>1 left</q> for one, and <q>Nothing left</q> for none.</strong><br>✓ `uv run pytest tests/test_main.py -q`: 9 passed. The count is computed in <code>render()</code> from the existing <code>done</code> flags and written under the heading as a paragraph.</li>
 </ol>
 
 </main>
